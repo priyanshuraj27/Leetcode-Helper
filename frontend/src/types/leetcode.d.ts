@@ -17,5 +17,5 @@ export interface LeetCodeProfile {
     acSubmissionNum: SubmissionStat[];
     totalSubmissionNum: SubmissionStat[];
   };
-  submissionCalendar: string; // raw JSON string
+  submissionCalendar: string;
 }
