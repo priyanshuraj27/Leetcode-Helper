@@ -29,7 +29,13 @@ query getUserProfile($username: String!) {
 }
 `;
 
-export const getProfile = async (req, res) => {
+import { Request, Response, NextFunction } from "express";
+
+export const getProfile = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
   const { username } = req.params;
 
   try {

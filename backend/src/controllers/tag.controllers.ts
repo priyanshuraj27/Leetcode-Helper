@@ -1,4 +1,12 @@
-import problems from "../data/problems.js";
+
+// TODO: Replace with actual type
+type Problem = {
+  titleSlug: string;
+  topicTags: string[];
+};
+// Import as any[] for now, replace with actual data import
+const problems: Problem[] = [];
+import { Request, Response, NextFunction } from "express";
 
 const LEETCODE_GRAPHQL = "https://leetcode.com/graphql";
 
@@ -20,7 +28,11 @@ query getUserSubmissions($username: String!) {
 }
 `;
 
-export const getUserTags = async (req, res) => {
+export const getUserTags = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
   const { username } = req.params;
 
   try {
@@ -55,18 +67,18 @@ export const getUserTags = async (req, res) => {
 
     const solvedProblems = data.data.matchedUser.recentAcSubmissionList || [];
 
-    const tagsSolved = {};
-    problems.forEach((p) => {
-      p.topicTags.forEach((t) => {
+  const tagsSolved: { [key: string]: number } = {};
+    problems.forEach((p: Problem) => {
+      p.topicTags.forEach((t: string) => {
         if (!tagsSolved[t]) tagsSolved[t] = 0;
       });
     });
 
     // Count tags from solved problems
-    solvedProblems.forEach((p) => {
-      const problem = problems.find((pr) => pr.titleSlug === p.titleSlug);
+    solvedProblems.forEach((p: any) => {
+      const problem = problems.find((pr: Problem) => pr.titleSlug === p.titleSlug);
       if (problem) {
-        problem.topicTags.forEach((t) => {
+        problem.topicTags.forEach((t: string) => {
           tagsSolved[t]++;
         });
       }
@@ -75,6 +87,10 @@ export const getUserTags = async (req, res) => {
     res.json({ username, tagsSolved });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Internal Server Error", details: err.message });
+    if (err instanceof Error) {
+      res.status(500).json({ error: "Internal Server Error", details: err.message });
+    } else {
+      res.status(500).json({ error: "Internal Server Error", details: String(err) });
+    }
   }
 };

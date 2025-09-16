@@ -47,30 +47,39 @@ userSchema.pre("save",async function(next){
     }
     next();
 })
-userSchema.methods.isPasswordCorrect = async function(password){
-    return bcrypt.compare(password,this.password);
-}
-userSchema.methods.generateAccessToken = function(){
-    
+userSchema.methods.isPasswordCorrect = async function(password: string): Promise<boolean> {
+    return bcrypt.compare(password, this.password);
+};
+userSchema.methods.generateAccessToken = function(): string {
+    if (!process.env.ACCESS_TOKEN_SECRET) {
+        throw new Error("Missing ACCESS_TOKEN_SECRET in environment");
+    }
+    if (!process.env.ACCESS_TOKEN_EXPIRY) {
+        throw new Error("Missing ACCESS_TOKEN_EXPIRY in environment");
+    }
     return jwt.sign({
         _id: this._id,
-        username : this.username,
-        email : this.email,
-        fullName : this.fullName,
+        username: this.username,
+        email: this.email,
+        fullName: this.fullName,
     },
     process.env.ACCESS_TOKEN_SECRET,
-    
-    {expiresIn : process.env.ACCESS_TOKEN_EXPIRY}
-    
-)
-}
-userSchema.methods.generateRefreshToken = function(){
+    { expiresIn: process.env.ACCESS_TOKEN_EXPIRY } as jwt.SignOptions
+    );
+};
+userSchema.methods.generateRefreshToken = function(): string {
+    if (!process.env.REFRESH_TOKEN_SECRET) {
+        throw new Error("Missing REFRESH_TOKEN_SECRET in environment");
+    }
+    if (!process.env.REFRESH_TOKEN_EXPIRY) {
+        throw new Error("Missing REFRESH_TOKEN_EXPIRY in environment");
+    }
     return jwt.sign({
         _id: this._id,
     },
     process.env.REFRESH_TOKEN_SECRET,
-    {expiresIn : process.env.REFRESH_TOKEN_EXPIRY}
-)
-}
+    { expiresIn: process.env.REFRESH_TOKEN_EXPIRY } as jwt.SignOptions
+    );
+};
 export const User = mongoose.model("User",userSchema);
  

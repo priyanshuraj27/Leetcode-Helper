@@ -14,9 +14,15 @@ query getRecentSubmissions($username: String!, $limit: Int!) {
 }
 `;
 
-export const getRecentSubmissions = async (req, res) => {
+import { Request, Response, NextFunction } from "express";
+
+export const getRecentSubmissions = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
   const { username } = req.params;
-  const limit = parseInt(req.query.limit) || 50; 
+  const limit = req.query.limit ? parseInt(String(req.query.limit)) : 50;
 
   try {
     const response = await fetch(LEETCODE_GRAPHQL, {

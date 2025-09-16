@@ -11,9 +11,9 @@ import {
   updateAccountDetails,
   updateUserAvatar,
   updateUserCoverImage,
-} from "../controllers/user.controllers.js";
-import {upload} from "../middlewares/multer.middleware.js"
-import { verifyJWT } from "../middlewares/auth.middleware.js";
+} from "../controllers/user.controllers";
+import {upload} from "../middlewares/multer.middleware";
+import { verifyJWT } from "../middlewares/auth.middleware";
 const userRouter = Router();
 
 userRouter.route("/register").post(

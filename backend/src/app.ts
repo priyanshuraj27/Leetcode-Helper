@@ -1,6 +1,7 @@
 import express, { urlencoded } from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
+import { Request, Response, NextFunction } from "express";
 const app = express();
 // console.log("app.js");
 app.use(cors({
