@@ -5,12 +5,15 @@ const profileQuery = `
 query getUserProfile($username: String!) {
   matchedUser(username: $username) {
     username
+    avatar
     profile {
       realName
       userSlug
+      avatar
       countryName
       company
       school
+      ranking
     }
     submitStats: submitStatsGlobal {
       acSubmissionNum {
