@@ -1,1 +1,1 @@
-export const DB_NAME = 'AIspireDB';
+export const DB_NAME = 'LeetCodeHelperDB';

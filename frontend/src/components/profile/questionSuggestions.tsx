@@ -51,7 +51,7 @@ const generatePDF = (suggestions: QuestionSuggestion[], type: string) => {
   
   // Add generation date
   doc.setFontSize(10);
-  doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 20, 50);
+  doc.text(`Created on: ${new Date().toLocaleDateString()}`, 20, 50);
   
   let yPosition = 70;
   
@@ -111,7 +111,7 @@ export default function QuestionSuggestions({ suggestions, type, onClose }: Prop
           <div className="flex justify-between items-center">
             <div>
               <h2 className="text-2xl font-bold text-gray-100">
-                {type === 'similar' ? '🔄 Similar Questions' : '🚀 Challenge Questions'}
+                {type === 'similar' ? 'Similar Questions' : 'Challenge Questions'}
               </h2>
               <p className="text-gray-400 mt-1">
                 {type === 'similar' 
@@ -200,7 +200,7 @@ export default function QuestionSuggestions({ suggestions, type, onClose }: Prop
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <h3 className="mt-2 text-sm font-medium text-gray-300">No Suggestions</h3>
-                <p className="mt-1 text-sm text-gray-500">Suggestions could not be generated at this time.</p>
+                <p className="mt-1 text-sm text-gray-500">Suggestions could not be retrieved at this time.</p>
               </div>
             )}
           </div>
