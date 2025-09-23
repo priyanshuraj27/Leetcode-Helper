@@ -55,7 +55,7 @@ export default function HomePage() {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center gap-2">
               <CodeIcon className="w-8 h-8 text-green-400" />
-              <span className="text-xl font-bold text-white">LeetCode Helper</span>
+              <span className="text-xl font-bold text-white">Upsolve</span>
             </div>
             <div className="hidden md:flex items-center gap-8">
               <a href="#features" className="text-gray-300 hover:text-green-400 transition-colors">Features</a>
@@ -81,7 +81,7 @@ export default function HomePage() {
               <span className="bg-gradient-to-r bg-clip-text text-transparent" style={{backgroundImage: 'linear-gradient(to right, #5BC8AF, #5FB0B7)'}}> Coding Journey</span>
             </h1>
             <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-              Analyze your LeetCode progress, compare with peers, and get personalized suggestions to conquer your next coding interview.
+              Analyze your coding progress, compare with peers, and get personalized suggestions to conquer your next coding interview with Upsolve.
             </p>
           </div>
 
@@ -161,7 +161,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-4">Enter Username</h3>
                 <p className="text-gray-400">
-                  Simply enter your LeetCode username to start analyzing your profile and performance metrics.
+                  Simply enter your coding username to start analyzing your profile and performance metrics.
                 </p>
               </div>
 
@@ -195,7 +195,7 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="flex items-center gap-2 mb-6 md:mb-0">
               <CodeIcon className="w-8 h-8" style={{color: '#5BC8AF'}} />
-              <span className="text-xl font-bold text-white">LeetCode Helper</span>
+              <span className="text-xl font-bold text-white">Upsolve</span>
             </div>
             <div className="flex items-center gap-6">
               <button 
@@ -208,7 +208,7 @@ export default function HomePage() {
           </div>
           <div className="border-t border-gray-800 mt-8 pt-8 text-center">
             <p className="text-gray-500">
-              © 2025 LeetCode Helper. Built with ❤️ for the coding community.
+              © 2025 Upsolve. Built with ❤️ for the coding community.
             </p>
           </div>
         </div>
@@ -220,7 +220,7 @@ export default function HomePage() {
               <div className="flex justify-between items-center">
                 <div>
                   <h2 className="text-2xl font-bold text-gray-100">Contact Us</h2>
-                  <p className="text-gray-400 mt-1">Meet the team behind LeetCode Helper</p>
+                  <p className="text-gray-400 mt-1">Meet the team behind Upsolve</p>
                 </div>
                 <button
                   onClick={() => setShowContactModal(false)}

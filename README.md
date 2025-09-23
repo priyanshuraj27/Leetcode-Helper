@@ -1,10 +1,10 @@
-# LeetCode Helper - Production Deployment 🚀
+# Upsolve - Production Deployment 🚀
 
-A modern web application for analyzing LeetCode profiles, comparing progress with peers, and getting personalized problem recommendations.
+A modern web application for analyzing coding profiles, comparing progress with peers, and getting personalized problem recommendations.
 
 ## ✨ Features
 
-- **Profile Analysis**: Deep insights into your LeetCode performance
+- **Profile Analysis**: Deep insights into your coding performance
 - **Peer Comparison**: Compare progress with other developers
 - **Smart Recommendations**: Personalized problem suggestions
 - **Progress Tracking**: Visual submission heatmaps and statistics
@@ -46,8 +46,8 @@ A modern web application for analyzing LeetCode profiles, comparing progress wit
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/priyanshuraj27/Leetcode-Helper.git
-   cd Leetcode-Helper
+   git clone https://github.com/priyanshuraj27/Upsolve.git
+   cd Upsolve
    ```
 
 2. **Setup Frontend:**
@@ -93,7 +93,7 @@ A modern web application for analyzing LeetCode profiles, comparing progress wit
    ```bash
    NODE_ENV=production
    PORT=10000
-   MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/LeetCodeHelperDB
+   MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/UpsolveDB
    JWT_SECRET=your-super-secret-jwt-key
    CORS_ORIGIN=https://your-frontend-domain.vercel.app
    ```
@@ -118,7 +118,7 @@ NEXT_PUBLIC_ML_API_URL=https://ml-backend-leetcodehelper.onrender.com
 ```bash
 NODE_ENV=production
 PORT=10000
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/LeetCodeHelperDB
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/UpsolveDB
 JWT_SECRET=your-super-secret-jwt-key-min-32-chars
 ACCESS_TOKEN_SECRET=your-access-token-secret
 ACCESS_TOKEN_EXPIRY=1d
@@ -168,14 +168,6 @@ FRONTEND_URL=https://your-frontend-domain.vercel.app
 - **Desktop Optimized**: Full-featured desktop interface
 - **Cross-Browser**: Compatible with all modern browsers
 
-## 🔒 Security Features
-
-- Environment variable protection
-- CORS configuration
-- XSS protection headers
-- Content Security Policy
-- Secure JWT implementation
-
 ## 🚀 Performance Optimizations
 
 - **Next.js Optimizations**: Automatic code splitting and optimization
@@ -189,7 +181,7 @@ FRONTEND_URL=https://your-frontend-domain.vercel.app
 ### Endpoints
 
 #### GET /api/profile/:username
-Fetch LeetCode profile data for a user.
+Fetch coding profile data for a user.
 
 #### GET /api/recommend/similar?username=:username
 Get similar problem recommendations.
@@ -223,30 +215,24 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## 👨‍💻 Author
+## 👨‍💻 Developers & Credits
 
 **Priyanshu Raj**
 - GitHub: [@priyanshuraj27](https://github.com/priyanshuraj27)
 - LinkedIn: [Priyanshu Raj](https://www.linkedin.com/in/priyanshu-raj-iiitn/)
 
+**Tanmay Tiwari**
+- GitHub: [@tanmaytiwarii](https://github.com/tanmaytiwarii)
+- LinkedIn: [Tanmay Tiwari](https://www.linkedin.com/in/tanmay-tiwari-30b1212a6/)
+
+
+
+
 ## 🙏 Acknowledgments
 
-- LeetCode for providing the platform and API
+- LeetCode for providing the platform
 - Next.js team for the amazing framework
 - Tailwind CSS for the utility-first CSS framework
 - All contributors and users of this project
 
 ---
-
-## 🚀 Ready for Production!
-
-Your LeetCode Helper application is now ready for production deployment with:
-
-✅ **Code Quality**: Clean, professional, and well-structured code  
-✅ **Performance**: Optimized for speed and user experience  
-✅ **Security**: Proper security headers and environment protection  
-✅ **Deployment**: Ready for Vercel (frontend) and Render (backend)  
-✅ **Monitoring**: Error handling and user feedback systems  
-✅ **Design**: Modern, responsive, and accessible interface  
-
-Happy coding! 🎉

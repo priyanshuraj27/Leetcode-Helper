@@ -1,8 +1,8 @@
 {
   "type": "module",
-  "name": "backend",
+  "name": "upsolve-backend",
   "version": "1.0.0",
-  "description": "backend for AIspire",
+  "description": "Backend for Upsolve - competitive programming analysis platform",
   "main": "index.js",
   "scripts": {
     "build": "tsc",

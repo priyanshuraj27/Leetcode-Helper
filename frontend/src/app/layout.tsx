@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Create Next App",
-  description: "Analyze your LeetCode progress and improve your coding skills",
+  title: "Upsolve - Master Your Coding Journey",
+  description: "Analyze your coding progress, compare with peers, and improve your competitive programming skills with Upsolve",
 };
 
 export default function RootLayout({

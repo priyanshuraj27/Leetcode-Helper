@@ -1,10 +1,10 @@
-# LeetCode Helper Backend
+# Upsolve Backend
 
-A TypeScript/Express.js backend service for analyzing LeetCode profiles and providing question recommendations.
+A TypeScript/Express.js backend service for analyzing coding profiles and providing question recommendations.
 
 ## 🚀 Features
 
-- **Profile Analysis**: Fetch and analyze LeetCode user profiles
+- **Profile Analysis**: Fetch and analyze coding user profiles
 - **Problem Recommendations**: Suggest similar or new problems based on user activity
 - **Statistics Tracking**: Detailed submission statistics and progress tracking
 - **CORS Support**: Configured for frontend integration
@@ -16,7 +16,7 @@ A TypeScript/Express.js backend service for analyzing LeetCode profiles and prov
 - **Framework**: Express.js
 - **Database**: MongoDB (optional for user data)
 - **Authentication**: JWT tokens
-- **API Integration**: LeetCode GraphQL API
+- **API Integration**: Coding platform GraphQL APIs
 
 ## 📋 Prerequisites
 
