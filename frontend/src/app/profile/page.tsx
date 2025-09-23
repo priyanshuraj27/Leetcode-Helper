@@ -221,10 +221,8 @@ export default function ProfilePage() {
                     differentLoading={loadingStates[profile1.username]?.different || false}
                   />
                 </DarkCard>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                  <DarkCard><SubmissionStats profileData={profile1} /></DarkCard>
-                  <DarkCard><SubmissionHeatmap profileData={profile1} /></DarkCard>
-                </div>
+                <DarkCard><SubmissionStats profileData={profile1} /></DarkCard>
+                <DarkCard><SubmissionHeatmap profileData={profile1} /></DarkCard>
 
                 {/* Compare Input Section */}
                 <div className="max-w-xl mx-auto bg-gray-800/50 border border-gray-700 rounded-xl shadow-lg p-6 md:p-8 border-t-4 border-t-green-500">

@@ -78,7 +78,7 @@ export default function ProfileCard({ profileData, onQuestionSuggestion, similar
             <span className="text-3xl font-bold text-white">
               {totalSolved.toLocaleString()}
             </span>
-            <span className="text-xs text-gray-400 uppercase tracking-wider block">Solved</span>
+            <span className="text-xs text-gray-400 uppercase tracking-wider block">Total Submissions</span>
           </div>
         </div>
 

@@ -27,6 +27,8 @@ export default function SubmissionHeatmap({ profileData }: Props) {
   const heatmapStyle = `
     .react-calendar-heatmap {
         font-family: system-ui, sans-serif;
+        width: 100%;
+        height: auto;
     }
     .react-calendar-heatmap text {
         font-size: 10px;
@@ -37,6 +39,10 @@ export default function SubmissionHeatmap({ profileData }: Props) {
     }
     .react-calendar-heatmap-weekday-label {
         font-size: 11px;
+    }
+    .react-calendar-heatmap rect {
+        rx: 2;
+        ry: 2;
     }
 
     .color-empty { fill: #1e293b; }
@@ -53,6 +59,25 @@ export default function SubmissionHeatmap({ profileData }: Props) {
         font-weight: 500 !important;
         color: #f8fafc !important;
     }
+
+    /* Responsive sizing */
+    @media (max-width: 640px) {
+        .react-calendar-heatmap text {
+            font-size: 8px;
+        }
+        .react-calendar-heatmap .react-calendar-heatmap-month-label {
+            font-size: 10px;
+        }
+    }
+    
+    @media (min-width: 1024px) {
+        .react-calendar-heatmap text {
+            font-size: 11px;
+        }
+        .react-calendar-heatmap .react-calendar-heatmap-month-label {
+            font-size: 13px;
+        }
+    }
   `;
 
   const endDate = new Date();
@@ -64,20 +89,24 @@ export default function SubmissionHeatmap({ profileData }: Props) {
       <h3 className="text-xl font-semibold text-white mb-2">Submission Heatmap</h3>
       <p className="text-gray-400 mb-6">Your coding activity over the last year.</p>
 
-      <CalendarHeatmap
-        startDate={startDate}
-        endDate={endDate}
-        values={values}
-        gutterSize={3}
-        classForValue={(value) => {
-          if (!value || value.count === 0) return "color-empty";
-          if (value.count >= 12) return "color-level-4";
-          if (value.count >= 8) return "color-level-3";
-          if (value.count >= 4) return "color-level-2";
-          return "color-level-1";
-        }}
-        showWeekdayLabels
-      />
+      <div className="w-full overflow-x-auto">
+        <div className="min-w-[600px] lg:min-w-[700px]">
+          <CalendarHeatmap
+            startDate={startDate}
+            endDate={endDate}
+            values={values}
+            gutterSize={4}
+            classForValue={(value) => {
+              if (!value || value.count === 0) return "color-empty";
+              if (value.count >= 12) return "color-level-4";
+              if (value.count >= 8) return "color-level-3";
+              if (value.count >= 4) return "color-level-2";
+              return "color-level-1";
+            }}
+            showWeekdayLabels
+          />
+        </div>
+      </div>
       <ReactTooltip id="heatmap-tooltip" />
 
       {/* Legend */}
