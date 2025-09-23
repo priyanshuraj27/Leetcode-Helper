@@ -13,6 +13,8 @@
   "author": "Priyanshu Raj",
   "license": "ISC",
   "dependencies": {
+    "@types/axios": "^0.9.36",
+    "axios": "^1.12.2",
     "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",

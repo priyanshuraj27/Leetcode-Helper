@@ -17,7 +17,7 @@ export default function SubmissionStats({ profileData }: Props) {
     {
       difficulty: "Easy",
       count: acSubmissionNum.find(s => s.difficulty === "Easy")?.count || 0,
-      color: "bg-green-500", // Tailwind class for the progress bar
+      color: "bg-green-500",
     },
     {
       difficulty: "Medium",

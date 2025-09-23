@@ -4,6 +4,14 @@ export interface SubmissionStat {
   submissions: number;
 }
 
+export interface QuestionSuggestion {
+  id: number;
+  problem_name: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  topics: string;
+  similarity?: number;
+}
+
 export interface LeetCodeProfile {
   username: string;
   avatar?: string | null;

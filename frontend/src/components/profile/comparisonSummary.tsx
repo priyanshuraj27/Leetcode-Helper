@@ -22,7 +22,6 @@ const TrophyIcon: FC<SVGProps<SVGSVGElement>> = (props) => (
 
 
 export default function ComparisonSummary({ profile1, profile2 }: Props) {
-  // --- Helper Functions to extract data ---
   const getCount = (profile: LeetCodeProfile, difficulty: string) =>
     profile.submitStats.acSubmissionNum.find((x) => x.difficulty === difficulty)?.count || 0;
 
@@ -32,7 +31,6 @@ export default function ComparisonSummary({ profile1, profile2 }: Props) {
     return (accepted / total) * 100;
   };
 
-  // --- Data setup for comparison ---
   const statsToCompare = [
     {
       label: "Total Solved",

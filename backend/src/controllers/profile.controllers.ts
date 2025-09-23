@@ -1,15 +1,13 @@
 
 const LEETCODE_GRAPHQL = "https://leetcode.com/graphql";
-
+console.log("LEETCODE_GRAPHQL:", LEETCODE_GRAPHQL);
 const profileQuery = `
 query getUserProfile($username: String!) {
   matchedUser(username: $username) {
     username
-    avatar
     profile {
       realName
       userSlug
-      avatar
       countryName
       company
       school

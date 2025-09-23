@@ -1,5 +1,4 @@
 
-// TODO: Replace with actual type
 type Problem = {
   titleSlug: string;
   topicTags: string[];

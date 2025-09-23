@@ -10,8 +10,6 @@ import { AuthenticatedRequest, IUserDocument } from "../types/custom.js";
 
 const generateAccessAndRefreshTokens = async(userId: string) =>{
     try {
-//         console.log("ACCESS_TOKEN_SECRET:", process.env.ACCESS_TOKEN_SECRET);
-// console.log("ACCESS_TOKEN_EXPIRY:", process.env.ACCESS_TOKEN_EXPIRY);
 
     const user = await User.findById(userId) as IUserDocument | null;
     if (!user) throw new Error("User not found");
@@ -28,24 +26,12 @@ const generateAccessAndRefreshTokens = async(userId: string) =>{
     }
 }
 const registerUser = asyncHandler(async (req,res) => {
-    // get user details from frontend
-    // validation
-    // check if user exists : username, email
-    // check for images, check for avatar
-    // upload them to cloudinary, avatar
-    // create user object
-    // save user to database
-    // remove password and refresh token field from response
-    // chech for user creation
-    // send response
     const{fullName,email,username,password} = req.body;
-    // console.log("email:",email);
-    // Validation 
+    
     if(!fullName || !email || !username || !password){
         throw new ApiError(400,"Please provide all fields")
     }
 
-    // Checking if user already exists
     const existedUser = await User.findOne({
         $or: [{email},{username}]
     })
@@ -56,35 +42,23 @@ const registerUser = asyncHandler(async (req,res) => {
     // Skipping Cloudinary image upload, just create user with default avatar/coverImage
     const user = await User.create({
         fullName,
-        avatar: "", // Set to empty or default value
+        avatar: "",
         coverImage: "",
         email,
         password,
         username: username.toLowerCase(),
     })
-    // check for User
+    
     const createdUser = await User.findById(user._id).select(
         "-password -refreshToken"
     )
     if(!createdUser){
-        throw new ApiError(500,"User not created") // Server Error
+        throw new ApiError(500,"User not created")
     }
     return res.status(201).json(new ApiResponse(200,"User created",createdUser))
 })
 const loginUser = asyncHandler(async(req,res)=>{
-  // For Login take the username/email and password from the user
-  // validate the fields
-  // check if user exists from the database
-  // match the password
-  // access token and refresh token
-  // send cookie
-  // Login the user
-  // send response
-
-  // fetch the data from the user
-//   console.log("req.body:",req.body);
   const {username,email,password} = req.body;
-    // console.log("username:",username);
     // console.log("email:",email);
 
   // validate the fields
@@ -215,8 +189,7 @@ const getCurrentUser = asyncHandler(async(req,res)=>{
 })
 const updateAccountDetails = asyncHandler(async(req,res)=>{
     const {fullName,email} = req.body
-    // console.log("fullName:",fullName);
-    // console.log("email:",email);
+    
     if(!fullName && !email){
         throw new ApiError(400,"All fields are required")
     }
