@@ -1,9 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Production optimizations
-  swcMinify: true,
-  
   // Image optimization
   images: {
     domains: ['leetcode.com', 'assets.leetcode.com'],
