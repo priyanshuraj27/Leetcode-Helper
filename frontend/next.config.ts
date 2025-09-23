@@ -7,11 +7,6 @@ const nextConfig: NextConfig = {
     formats: ['image/webp', 'image/avif'],
   },
   
-  // Performance optimizations
-  experimental: {
-    optimizeCss: true,
-  },
-  
   // Security headers
   async headers() {
     return [
@@ -34,9 +29,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  
-  // Output configuration for deployment
-  output: 'standalone',
 };
 
 export default nextConfig;
