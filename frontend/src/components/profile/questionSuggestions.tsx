@@ -32,6 +32,76 @@ const getDifficultyColor = (difficulty: string) => {
   }
 };
 
+const generatePDF = (suggestions: QuestionSuggestion[], type: string) => {
+  const doc = new jsPDF();
+  
+  // Set title
+  doc.setFontSize(20);
+  doc.setFont('helvetica', 'bold');
+  const title = type === 'similar' ? 'Similar Questions' : 'Challenge Questions';
+  doc.text(title, 20, 30);
+  
+  // Set subtitle
+  doc.setFontSize(12);
+  doc.setFont('helvetica', 'normal');
+  const subtitle = type === 'similar' 
+    ? 'Personalized suggestions based on your solving patterns'
+    : 'New challenges to expand your skills and knowledge';
+  doc.text(subtitle, 20, 40);
+  
+  // Add generation date
+  doc.setFontSize(10);
+  doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 20, 50);
+  
+  let yPosition = 70;
+  
+  suggestions.forEach((question, index) => {
+    // Check if we need a new page
+    if (yPosition > 250) {
+      doc.addPage();
+      yPosition = 20;
+    }
+    
+    // Question number and name
+    doc.setFontSize(14);
+    doc.setFont('helvetica', 'bold');
+    doc.text(`${question.id}. ${question.problem_name}`, 20, yPosition);
+    yPosition += 10;
+    
+    // Difficulty
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`Difficulty: ${question.difficulty}`, 20, yPosition);
+    yPosition += 8;
+    
+    // Similarity (if available)
+    if (question.similarity) {
+      doc.text(`Similarity: ${(question.similarity * 100).toFixed(1)}%`, 20, yPosition);
+      yPosition += 8;
+    }
+    
+    // Topics
+    doc.text(`Topics: ${question.topics}`, 20, yPosition);
+    yPosition += 8;
+    
+    // LeetCode URL
+    const url = generateLeetCodeURL(question.problem_name);
+    doc.text(`URL: ${url}`, 20, yPosition);
+    yPosition += 15;
+    
+    // Add separator line
+    if (index < suggestions.length - 1) {
+      doc.setDrawColor(200, 200, 200);
+      doc.line(20, yPosition, 190, yPosition);
+      yPosition += 10;
+    }
+  });
+  
+  // Save the PDF
+  const filename = `leetcode-${type}-questions-${new Date().toISOString().split('T')[0]}.pdf`;
+  doc.save(filename);
+};
+
 export default function QuestionSuggestions({ suggestions, type, onClose }: Props) {
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -50,15 +120,29 @@ export default function QuestionSuggestions({ suggestions, type, onClose }: Prop
                 }
               </p>
             </div>
-            <button
-              onClick={onClose}
-              className="text-gray-400 hover:text-white hover:bg-gray-700 rounded-full p-2 transition-colors"
-              aria-label="Close modal"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+            <div className="flex items-center gap-3">
+              {suggestions && suggestions.length > 0 && (
+                <button
+                  onClick={() => generatePDF(suggestions, type)}
+                  className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2"
+                  title="Download as PDF"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  <span>Download PDF</span>
+                </button>
+              )}
+              <button
+                onClick={onClose}
+                className="text-gray-400 hover:text-white hover:bg-gray-700 rounded-full p-2 transition-colors"
+                aria-label="Close modal"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
         <div className="p-6 overflow-y-auto flex-grow">
@@ -128,12 +212,25 @@ export default function QuestionSuggestions({ suggestions, type, onClose }: Prop
             <p className="text-sm text-gray-400">
               <span className="font-semibold text-gray-200">{suggestions?.length || 0}</span> questions suggested
             </p>
-            <button
-              onClick={onClose}
-              className="bg-gray-700 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-medium transition-colors"
-            >
-              Close
-            </button>
+            <div className="flex items-center gap-3">
+              {suggestions && suggestions.length > 0 && (
+                <button
+                  onClick={() => generatePDF(suggestions, type)}
+                  className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  <span>Download PDF</span>
+                </button>
+              )}
+              <button
+                onClick={onClose}
+                className="bg-gray-700 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       </div>
