@@ -1,8 +1,8 @@
 import axios from "axios";
 import { LeetCodeProfile, QuestionSuggestion } from "../../types/leetcode";
 
-const API_BASE = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:5000/api";
-const ML_API_BASE = "https://ml-backend-leetcodehelper.onrender.com";
+const API_BASE = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:5000/api/v1";
+const ML_API_BASE = process.env.NEXT_PUBLIC_ML_API_URL || "https://ml-backend-leetcodehelper.onrender.com";
 
 export const fetchProfile = async (username: string): Promise<LeetCodeProfile> => {
   const res = await axios.get(`${API_BASE}/profile/${username}`);
