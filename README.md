@@ -1,4 +1,4 @@
-# Upsolve - Production Deployment 🚀
+# Upsolve
 
 A modern web application for analyzing coding profiles, comparing progress with peers, and getting personalized problem recommendations.
 
@@ -13,7 +13,6 @@ A modern web application for analyzing coding profiles, comparing progress with 
 
 ## 🎨 Design
 
-- Clean, professional interface with custom color palette
 - Responsive design optimized for all screen sizes
 - Modern glass morphism UI elements
 - Accessibility-focused components
